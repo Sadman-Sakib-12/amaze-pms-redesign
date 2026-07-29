@@ -4,13 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionHeading from "@/components/ui/SectionHeading";
-
-const testimonials = [
-  { name: "Rajesh Kumar", role: "Facility Manager", text: "Amaze PMS has been handling our property management for over 3 years. Their professionalism and attention to detail is outstanding." },
-  { name: "Priya Sharma", role: "HR Director", text: "The security and housekeeping services provided by Amaze are top-notch. Highly recommend their team." },
-  { name: "Anil Reddy", role: "CEO, TechPark", text: "We've partnered with Amaze for all our maintenance needs. Their response time and service quality are exceptional." },
-  { name: "Sneha Patel", role: "Operations Head", text: "From landscaping to pest control, Amaze does it all seamlessly. A true one-stop solution for property management." },
-];
+import { testimonials } from "@/lib/data";
 
 export default function Testimonials() {
   const [current, setCurrent] = useState(0);
@@ -30,20 +24,13 @@ export default function Testimonials() {
           >
             <span className="text-5xl text-gold block mb-4">"</span>
             <p className="text-lg text-gray-600 leading-relaxed mb-6">{testimonials[current].text}</p>
-            <div>
-              <p className="font-semibold text-navy">{testimonials[current].name}</p>
-              <p className="text-sm text-gray-400">{testimonials[current].role}</p>
-            </div>
+            <p className="font-semibold text-navy">{testimonials[current].name}</p>
+            <p className="text-sm text-gray-400">{testimonials[current].role}</p>
           </motion.div>
         </AnimatePresence>
         <div className="flex justify-center gap-2 mt-6">
           {testimonials.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrent(i)}
-              className={`w-2.5 h-2.5 rounded-full transition-colors ${i === current ? "bg-gold" : "bg-gray-300"}`}
-              aria-label={`Testimonial ${i + 1}`}
-            />
+            <button key={i} onClick={() => setCurrent(i)} className={`w-2.5 h-2.5 rounded-full transition-colors ${i === current ? "bg-gold" : "bg-gray-300"}`} aria-label={`Testimonial ${i + 1}`} />
           ))}
         </div>
       </div>
