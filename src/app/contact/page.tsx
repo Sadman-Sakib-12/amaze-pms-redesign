@@ -6,6 +6,7 @@ import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import GlassCard from "@/components/ui/GlassCard";
+import MapSection from "@/components/contact/MapSection";
 
 export default function ContactPage() {
   const [state, handleSubmit] = useForm("your-formspree-id");
@@ -110,6 +111,7 @@ export default function ContactPage() {
           </div>
         </div>
       </AnimatedSection>
+      <MapSection />
     </>
   );
 }
