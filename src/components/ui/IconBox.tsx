@@ -17,7 +17,7 @@ const sizeMap = {
 };
 
 export default function IconBox({ icon, variant = "gradient", size = "md", className = "", glow = false }: IconBoxProps) {
-  const base = `relative flex items-center justify-center shrink-0 ${sizeMap[size]} rounded-2xl transition-all duration-300`;
+  const base = `relative flex items-center justify-center shrink-0 ${sizeMap[size]} rounded-xl transition-all duration-300`;
 
   const variants: Record<string, string> = {
     outline: "border border-gold/30 text-gold bg-gold-subtle",
@@ -31,7 +31,7 @@ export default function IconBox({ icon, variant = "gradient", size = "md", class
       className={`${base} ${variants[variant]} ${glow ? "premium-shadow-gold" : ""} ${className}`}
     >
       {glow && (
-        <div className="absolute inset-0 rounded-2xl bg-gold/10 blur-xl -z-10" />
+        <div className="absolute inset-0 rounded-xl bg-gold/10 blur-xl -z-10" />
       )}
       {icon}
     </motion.div>

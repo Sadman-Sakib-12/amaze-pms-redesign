@@ -4,8 +4,11 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 import { stats } from "@/lib/data";
+import { UsersIcon, BuildingIcon, MapIcon, ClockIcon } from "@/lib/icons";
 
-function Counter({ value, label }: { value: string; label: string }) {
+const statIcons = [UsersIcon, BuildingIcon, MapIcon, ClockIcon];
+
+function Counter({ value, label, Icon }: { value: string; label: string; Icon: React.ComponentType<{ className?: string }> }) {
   const [count, setCount] = useState(0);
   const [ref, inView] = useInView({ triggerOnce: true });
   const num = parseInt(value.replace(/[^0-9]/g, ""));
@@ -13,21 +16,35 @@ function Counter({ value, label }: { value: string; label: string }) {
 
   useEffect(() => {
     if (!inView || !num) return;
-    let current = 0;
-    const step = Math.ceil(num / (2000 / 16));
-    const timer = setInterval(() => {
-      current += step;
-      if (current >= num) { setCount(num); clearInterval(timer); }
-      else { setCount(current); }
-    }, 16);
-    return () => clearInterval(timer);
+    let start = 0;
+    const duration = 2000;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * num);
+      setCount(current);
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+
+    requestAnimationFrame(tick);
+    return () => { setCount(0); };
   }, [inView, num]);
 
   return (
     <div ref={ref} className="text-center p-8 relative group">
       <div className="absolute inset-0 rounded-2xl bg-white/[0.02] group-hover:bg-white/[0.04] transition-colors duration-500" />
-      <span className="relative text-5xl md:text-6xl font-bold gradient-text">{num ? count.toLocaleString() + suffix : value}</span>
-      <p className="relative text-white/50 text-sm mt-3 uppercase tracking-widest text-xs">{label}</p>
+      <div className="relative flex flex-col items-center gap-3">
+        <div className="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center text-gold group-hover:bg-gold/20 transition-colors duration-300">
+          <Icon className="w-5 h-5" />
+        </div>
+        <span className="text-5xl md:text-6xl font-bold gradient-text tabular-nums leading-none">
+          {num ? count.toLocaleString() + suffix : value}
+        </span>
+        <p className="text-white/50 text-xs uppercase tracking-[0.2em]">{label}</p>
+      </div>
     </div>
   );
 }
@@ -43,7 +60,9 @@ export default function StatsCounter() {
           viewport={{ once: true }}
           className="grid grid-cols-2 md:grid-cols-4 gap-0 divide-x divide-white/[0.06]"
         >
-          {stats.map((s) => <Counter key={s.label} value={s.value} label={s.label} />)}
+          {stats.map((s, i) => (
+            <Counter key={s.label} value={s.value} label={s.label} Icon={statIcons[i]} />
+          ))}
         </motion.div>
       </div>
     </section>

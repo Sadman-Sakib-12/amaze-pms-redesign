@@ -3,14 +3,15 @@
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { motion } from "framer-motion";
+import { FiUsers, FiMapPin, FiHome, FiRefreshCw, FiBook, FiTool } from "react-icons/fi";
 
 const strengths = [
-  { title: "15000+ Workforce", desc: "A vast team of skilled professionals across India.", icon: "👥" },
-  { title: "PAN India Presence", desc: "Operations across Telangana, Andhra Pradesh, Karnataka, Tamilnadu, Odisha & more.", icon: "🗺️" },
-  { title: "Inhouse Services", desc: "All services are managed inhouse ensuring quality control.", icon: "🏢" },
-  { title: "24/7 Support", desc: "Round the clock support and emergency response.", icon: "🔄" },
-  { title: "Trained Professionals", desc: "Yearly training calendar with certified trainers.", icon: "📚" },
-  { title: "Advanced Equipment", desc: "State-of-the-art equipment for all service operations.", icon: "🔧" },
+  { title: "15000+ Workforce", desc: "A vast team of skilled professionals across India.", icon: FiUsers },
+  { title: "PAN India Presence", desc: "Operations across Telangana, Andhra Pradesh, Karnataka, Tamilnadu, Odisha & more.", icon: FiMapPin },
+  { title: "Inhouse Services", desc: "All services are managed inhouse ensuring quality control.", icon: FiHome },
+  { title: "24/7 Support", desc: "Round the clock support and emergency response.", icon: FiRefreshCw },
+  { title: "Trained Professionals", desc: "Yearly training calendar with certified trainers.", icon: FiBook },
+  { title: "Advanced Equipment", desc: "State-of-the-art equipment for all service operations.", icon: FiTool },
 ];
 
 export default function OurStrengthPage() {
@@ -34,7 +35,9 @@ export default function OurStrengthPage() {
                 transition={{ delay: i * 0.1 }}
                 className="p-8 rounded-2xl bg-white border border-gray-100 shadow-lg hover:shadow-xl transition-shadow"
               >
-                <span className="text-4xl block mb-4">{item.icon}</span>
+                <div className="w-14 h-14 rounded-2xl bg-gold-subtle flex items-center justify-center mb-5">
+                  <item.icon className="w-6 h-6 text-gold" />
+                </div>
                 <h3 className="text-xl font-semibold text-navy mb-2">{item.title}</h3>
                 <p className="text-gray-500 text-sm">{item.desc}</p>
               </motion.div>

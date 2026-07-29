@@ -5,12 +5,13 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import GlassCard from "@/components/ui/GlassCard";
 import Button from "@/components/ui/Button";
 import { motion } from "framer-motion";
+import { FiUsers, FiHome, FiHeart, FiTarget, FiStar, FiHexagon } from "react-icons/fi";
 
 const stats = [
-  { value: "15000+", label: "Strong Work Force", icon: "👥" },
-  { value: "200+", label: "Happy Clients", icon: "🤝" },
-  { value: "20M+", label: "Sq.ft Managed", icon: "🏢" },
-  { value: "25+", label: "Years Experience", icon: "⭐" },
+  { value: "15000+", label: "Strong Work Force", icon: FiUsers },
+  { value: "200+", label: "Happy Clients", icon: FiHeart },
+  { value: "20M+", label: "Sq.ft Managed", icon: FiHome },
+  { value: "25+", label: "Years Experience", icon: FiStar },
 ];
 
 const segments = [
@@ -31,17 +32,17 @@ const segments = [
 const values = [
   {
     title: "Our Mission",
-    icon: "🎯",
+    icon: FiTarget,
     desc: "To be a leading provider of comprehensive property management solutions across PAN INDIA, delivering exceptional services that exceed client expectations while prioritizing technology, sustainability, and employee well-being.",
   },
   {
     title: "Our Vision",
-    icon: "🔭",
+    icon: FiStar,
     desc: "To transform the property management industry by setting new standards of excellence and innovation — recognized for reliable, cost-effective, and sustainable services. (ATHMA NIRBHAR BHARATH).",
   },
   {
     title: "Our Values",
-    icon: "💎",
+    icon: FiHexagon,
     desc: "Respect, Integrity, Excellence, Sustainability, and Customer Focus. We conduct business with the highest ethical standards, delivering excellence in every aspect of our work.",
   },
 ];
@@ -108,7 +109,7 @@ export default function AboutPage() {
                 className="text-center group"
               >
                 <div className="w-14 h-14 mx-auto rounded-2xl bg-gold/10 flex items-center justify-center text-2xl mb-3 group-hover:bg-gold/20 transition-colors duration-300">
-                  {stat.icon}
+                  <stat.icon className="w-6 h-6 text-gold" />
                 </div>
                 <span className="block text-3xl md:text-4xl font-bold gradient-text">{stat.value}</span>
                 <p className="text-white/40 text-xs uppercase tracking-wider mt-1">{stat.label}</p>
@@ -196,7 +197,7 @@ export default function AboutPage() {
               >
                 <GlassCard className="p-8 h-full bg-white border-gray-100">
                   <div className="w-14 h-14 rounded-2xl bg-navy flex items-center justify-center text-2xl mb-6">
-                    {v.icon}
+                    <v.icon className="w-6 h-6 text-gold" />
                   </div>
                   <h3 className="text-xl font-bold text-navy mb-4">{v.title}</h3>
                   <p className="text-gray-500 text-sm leading-relaxed">{v.desc}</p>

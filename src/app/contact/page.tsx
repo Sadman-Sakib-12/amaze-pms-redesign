@@ -7,30 +7,31 @@ import Button from "@/components/ui/Button";
 import GlassCard from "@/components/ui/GlassCard";
 import MapSection from "@/components/contact/MapSection";
 import { motion, AnimatePresence } from "framer-motion";
+import { FiMapPin, FiPhone, FiMail, FiClock, FiCheck } from "react-icons/fi";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
 const contactInfo = [
   {
-    icon: "📍",
+    icon: FiMapPin,
     label: "Address",
     value: "4th floor, High Mark Chambers, Khajaguda X road, Cyberabad, Hyderabad-500008",
     href: "https://maps.google.com/?q=Khajaguda+Hyderabad",
   },
   {
-    icon: "📞",
+    icon: FiPhone,
     label: "Phone",
     value: "+91 9100694137",
     href: "tel:+919100694137",
   },
   {
-    icon: "✉️",
+    icon: FiMail,
     label: "Email",
     value: "Info@amazepms.com",
     href: "mailto:Info@amazepms.com",
   },
   {
-    icon: "🕐",
+    icon: FiClock,
     label: "Working Hours",
     value: "Mon – Sat: 9:00 AM – 6:00 PM",
     href: null,
@@ -98,15 +99,15 @@ export default function ContactPage() {
                     href={info.href}
                     target={info.href.startsWith("http") ? "_blank" : undefined}
                     rel="noreferrer"
-                    className="group flex flex-col gap-2 p-5 rounded-2xl border border-gray-100 bg-gray-50 hover:border-gold/30 hover:bg-gold/2 hover:shadow-lg hover:shadow-gold/10 transition-all duration-300"
+                    className="group flex flex-col gap-2 p-5 rounded-2xl border border-gray-100 bg-gray-50 hover:border-gold/30 hover:bg-gold/5 hover:shadow-lg hover:shadow-gold/10 transition-all duration-300"
                   >
-                    <span className="text-2xl">{info.icon}</span>
+                    <info.icon className="w-6 h-6 text-gold" />
                     <span className="text-xs text-gray-400 uppercase tracking-wider font-medium">{info.label}</span>
                     <span className="text-sm text-navy font-medium group-hover:text-gold transition-colors">{info.value}</span>
                   </a>
                 ) : (
                   <div className="flex flex-col gap-2 p-5 rounded-2xl border border-gray-100 bg-gray-50">
-                    <span className="text-2xl">{info.icon}</span>
+                    <info.icon className="w-6 h-6 text-gold" />
                     <span className="text-xs text-gray-400 uppercase tracking-wider font-medium">{info.label}</span>
                     <span className="text-sm text-navy font-medium">{info.value}</span>
                   </div>
@@ -132,8 +133,8 @@ export default function ContactPage() {
                     animate={{ opacity: 1, scale: 1 }}
                     className="p-10 rounded-2xl bg-white border border-green-100 text-center shadow-lg"
                   >
-                    <div className="w-16 h-16 mx-auto rounded-full bg-green-50 flex items-center justify-center text-3xl mb-4">
-                      ✅
+                    <div className="w-16 h-16 mx-auto rounded-2xl bg-green-50 flex items-center justify-center mb-4">
+                      <FiCheck className="w-8 h-8 text-green-600" />
                     </div>
                     <h3 className="text-xl font-bold text-navy mb-2">Message Sent!</h3>
                     <p className="text-gray-500 text-sm mb-6">
@@ -271,7 +272,7 @@ export default function ContactPage() {
 
               <GlassCard className="p-6 space-y-5 bg-white border-gray-100" hover={false}>
                 <div className="flex items-start gap-3">
-                  <span className="text-xl shrink-0 mt-0.5">📍</span>
+                  <FiMapPin className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                   <div>
                     <h4 className="font-semibold text-navy text-sm">Head Office</h4>
                     <p className="text-gray-500 text-sm mt-1 leading-relaxed">
@@ -281,7 +282,7 @@ export default function ContactPage() {
                 </div>
                 <div className="h-px bg-gray-100" />
                 <div className="flex items-center gap-3">
-                  <span className="text-xl shrink-0">📞</span>
+                  <FiPhone className="w-5 h-5 text-gold shrink-0" />
                   <div>
                     <h4 className="font-semibold text-navy text-sm">Phone</h4>
                     <a href="tel:+919100694137" className="text-gold text-sm mt-1 block hover:underline">
@@ -291,7 +292,7 @@ export default function ContactPage() {
                 </div>
                 <div className="h-px bg-gray-100" />
                 <div className="flex items-center gap-3">
-                  <span className="text-xl shrink-0">✉️</span>
+                  <FiMail className="w-5 h-5 text-gold shrink-0" />
                   <div>
                     <h4 className="font-semibold text-navy text-sm">Email</h4>
                     <a href="mailto:Info@amazepms.com" className="text-gold text-sm mt-1 block hover:underline">
@@ -301,7 +302,7 @@ export default function ContactPage() {
                 </div>
                 <div className="h-px bg-gray-100" />
                 <div className="flex items-center gap-3">
-                  <span className="text-xl shrink-0">🕐</span>
+                  <FiClock className="w-5 h-5 text-gold shrink-0" />
                   <div>
                     <h4 className="font-semibold text-navy text-sm">Working Hours</h4>
                     <p className="text-gray-500 text-sm mt-1">Mon – Sat: 9:00 AM – 6:00 PM</p>
@@ -315,7 +316,7 @@ export default function ContactPage() {
                   href="tel:+919100694137"
                   className="flex items-center gap-3 px-5 py-4 rounded-xl bg-navy text-white hover:bg-navy-light transition-all duration-300 group"
                 >
-                  <span className="text-xl">📞</span>
+                  <FiPhone className="w-5 h-5 text-gold shrink-0" />
                   <div className="flex-1">
                     <p className="text-xs text-white/50 uppercase tracking-wider">Call us directly</p>
                     <p className="font-semibold group-hover:text-gold transition-colors">+91 9100694137</p>
@@ -326,7 +327,7 @@ export default function ContactPage() {
                   href="mailto:Info@amazepms.com"
                   className="flex items-center gap-3 px-5 py-4 rounded-xl border border-gold/30 text-navy hover:bg-gold/5 transition-all duration-300 group"
                 >
-                  <span className="text-xl">✉️</span>
+                  <FiMail className="w-5 h-5 text-gold shrink-0" />
                   <div className="flex-1">
                     <p className="text-xs text-gray-400 uppercase tracking-wider">Email us</p>
                     <p className="font-semibold text-sm group-hover:text-gold transition-colors">Info@amazepms.com</p>

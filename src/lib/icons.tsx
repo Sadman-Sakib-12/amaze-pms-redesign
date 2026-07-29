@@ -1,0 +1,56 @@
+import { FiShield, FiStar, FiSettings, FiSun, FiAlertTriangle, FiHeadphones, FiNavigation, FiZap, FiDroplet, FiUsers, FiMapPin, FiHome, FiClock, FiBook, FiTool, FiCheck, FiArrowRight, FiMessageCircle, FiAward, FiTarget, FiPhone, FiMail, FiMap, FiChevronLeft, FiChevronRight, FiMenu, FiX, FiPlay, FiChevronDown, FiExternalLink } from "react-icons/fi";
+
+export {
+  FiShield as ShieldIcon,
+  FiStar as SparkleIcon,
+  FiSettings as SettingsIcon,
+  FiSun as LeafIcon,
+  FiAlertTriangle as BugIcon,
+  FiHeadphones as HeadsetIcon,
+  FiNavigation as ParkingIcon,
+  FiZap as SparklesIcon,
+  FiDroplet as WaterIcon,
+  FiUsers as UsersIcon,
+  FiMapPin as MapIcon,
+  FiHome as BuildingIcon,
+  FiClock as ClockIcon,
+  FiBook as BookIcon,
+  FiTool as ToolsIcon,
+  FiCheck as CheckIcon,
+  FiArrowRight as ArrowRightIcon,
+  FiMessageCircle as QuoteIcon,
+  FiAward as AwardIcon,
+  FiTarget as TargetIcon,
+  FiPhone as PhoneIcon,
+  FiMail as MailIcon,
+  FiMap as MapPinIcon,
+  FiChevronLeft as ChevronLeftIcon,
+  FiChevronRight as ChevronRightIcon,
+  FiMenu as MenuIcon,
+  FiX as CloseIcon,
+  FiPlay as PlayIcon,
+  FiChevronDown as ChevronDownIcon,
+  FiExternalLink as ExternalLinkIcon,
+};
+
+export const serviceIcons = {
+  security: FiShield,
+  housekeeping: FiStar,
+  technical: FiSettings,
+  landscaping: FiSun,
+  pest: FiTarget,
+  helpdesk: FiHeadphones,
+  parking: FiNavigation,
+  deepclean: FiZap,
+  pool: FiDroplet,
+  stp: FiDroplet,
+};
+
+export const strengthIcons = {
+  workforce: FiUsers,
+  presence: FiMapPin,
+  inhouse: FiHome,
+  support: FiClock,
+  training: FiBook,
+  equipment: FiTool,
+};

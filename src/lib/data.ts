@@ -1,14 +1,14 @@
 export const services = [
-  { title: "Security Services", icon: "🛡️", desc: "Comprehensive security solutions with trained professionals protecting your property 24/7." },
-  { title: "House Keeping Services", icon: "🧹", desc: "Professional cleaning and maintenance keeping your premises spotless and hygienic." },
-  { title: "Technical Services", icon: "⚙️", desc: "MEP services including mechanical, electrical, and plumbing maintenance." },
-  { title: "Landscaping Services", icon: "🌿", desc: "Beautiful garden design and maintenance for your property." },
-  { title: "Pest Control Services", icon: "🐜", desc: "Effective pest management solutions for a healthy environment." },
-  { title: "Help Desk Management", icon: "🎧", desc: "Dedicated help desk support for all property management queries." },
-  { title: "Parking Management", icon: "🅿️", desc: "Efficient parking space management and security systems." },
-  { title: "Deep Cleaning Services", icon: "✨", desc: "Thorough deep cleaning for residential and commercial properties." },
-  { title: "Swimming Pool Maintenance", icon: "🏊", desc: "Complete pool care including cleaning, chemical balancing, and equipment maintenance." },
-  { title: "STP & WTP Management", icon: "💧", desc: "Sewage Treatment Plant and Water Treatment Plant operations and maintenance." },
+  { title: "Security Services", iconKey: "security", desc: "Comprehensive security solutions with trained professionals protecting your property 24/7." },
+  { title: "House Keeping Services", iconKey: "housekeeping", desc: "Professional cleaning and maintenance keeping your premises spotless and hygienic." },
+  { title: "Technical Services", iconKey: "technical", desc: "MEP services including mechanical, electrical, and plumbing maintenance." },
+  { title: "Landscaping Services", iconKey: "landscaping", desc: "Beautiful garden design and maintenance for your property." },
+  { title: "Pest Control Services", iconKey: "pest", desc: "Effective pest management solutions for a healthy environment." },
+  { title: "Help Desk Management", iconKey: "helpdesk", desc: "Dedicated help desk support for all property management queries." },
+  { title: "Parking Management", iconKey: "parking", desc: "Efficient parking space management and security systems." },
+  { title: "Deep Cleaning Services", iconKey: "deepclean", desc: "Thorough deep cleaning for residential and commercial properties." },
+  { title: "Swimming Pool Maintenance", iconKey: "pool", desc: "Complete pool care including cleaning, chemical balancing, and equipment maintenance." },
+  { title: "STP & WTP Management", iconKey: "stp", desc: "Sewage Treatment Plant and Water Treatment Plant operations and maintenance." },
 ];
 
 export const stats = [
@@ -19,12 +19,12 @@ export const stats = [
 ];
 
 export const strengths = [
-  { title: "15000+ Workforce", icon: "👥", desc: "A vast team of skilled professionals across India." },
-  { title: "PAN India Presence", icon: "🗺️", desc: "Operations across Telangana, Andhra Pradesh, Karnataka, Tamilnadu, Odisha & more." },
-  { title: "Inhouse Services", icon: "🏢", desc: "All services managed in-house ensuring quality control." },
-  { title: "24/7 Support", icon: "🔄", desc: "Round the clock support and emergency response." },
-  { title: "Trained Professionals", icon: "📚", desc: "Yearly training calendar with certified trainers." },
-  { title: "Advanced Equipment", icon: "🔧", desc: "State-of-the-art equipment for all service operations." },
+  { title: "15000+ Workforce", iconKey: "workforce", desc: "A vast team of skilled professionals across India." },
+  { title: "PAN India Presence", iconKey: "presence", desc: "Operations across Telangana, Andhra Pradesh, Karnataka, Tamilnadu, Odisha & more." },
+  { title: "Inhouse Services", iconKey: "inhouse", desc: "All services managed in-house ensuring quality control." },
+  { title: "24/7 Support", iconKey: "support", desc: "Round the clock support and emergency response." },
+  { title: "Trained Professionals", iconKey: "training", desc: "Yearly training calendar with certified trainers." },
+  { title: "Advanced Equipment", iconKey: "equipment", desc: "State-of-the-art equipment for all service operations." },
 ];
 
 export const testimonials = [

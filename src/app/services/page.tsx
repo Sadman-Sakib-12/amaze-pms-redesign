@@ -4,11 +4,12 @@ import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import { motion } from "framer-motion";
+import { FiShield, FiStar, FiSettings, FiSun, FiTarget, FiHeadphones, FiNavigation, FiZap, FiDroplet } from "react-icons/fi";
 
 const services = [
   {
     title: "Security Services",
-    icon: "🛡️",
+    icon: FiShield,
     color: "from-blue-500/10 to-blue-600/5",
     border: "hover:border-blue-200",
     desc: "Comprehensive security solutions with trained professionals protecting your property 24/7. Includes gate management, patrolling, CCTV surveillance, visitor management, and emergency response.",
@@ -16,7 +17,7 @@ const services = [
   },
   {
     title: "House Keeping Services",
-    icon: "🧹",
+    icon: FiStar,
     color: "from-green-500/10 to-green-600/5",
     border: "hover:border-green-200",
     desc: "Professional cleaning and maintenance keeping your premises spotless and hygienic. We use eco-friendly products and advanced machinery for superior results.",
@@ -24,7 +25,7 @@ const services = [
   },
   {
     title: "Technical / MEP Services",
-    icon: "⚙️",
+    icon: FiSettings,
     color: "from-orange-500/10 to-orange-600/5",
     border: "hover:border-orange-200",
     desc: "Mechanical, Electrical, and Plumbing maintenance ensuring all systems operate at peak performance with minimal downtime.",
@@ -32,7 +33,7 @@ const services = [
   },
   {
     title: "Landscaping Services",
-    icon: "🌿",
+    icon: FiSun,
     color: "from-emerald-500/10 to-emerald-600/5",
     border: "hover:border-emerald-200",
     desc: "Beautiful garden design and maintenance creating lush green spaces that enhance the aesthetic and value of your property.",
@@ -40,7 +41,7 @@ const services = [
   },
   {
     title: "Pest Control Services",
-    icon: "🐜",
+    icon: FiTarget,
     color: "from-red-500/10 to-red-600/5",
     border: "hover:border-red-200",
     desc: "Effective pest management solutions using safe, approved chemicals to keep your environment healthy and pest-free.",
@@ -48,7 +49,7 @@ const services = [
   },
   {
     title: "Help Desk Management",
-    icon: "🎧",
+    icon: FiHeadphones,
     color: "from-purple-500/10 to-purple-600/5",
     border: "hover:border-purple-200",
     desc: "Dedicated help desk support ensuring prompt resolution of all property management queries and maintenance requests.",
@@ -56,7 +57,7 @@ const services = [
   },
   {
     title: "Parking Management",
-    icon: "🅿️",
+    icon: FiNavigation,
     color: "from-slate-500/10 to-slate-600/5",
     border: "hover:border-slate-200",
     desc: "Efficient parking space management with modern systems to optimize utilization, improve security, and enhance user experience.",
@@ -64,7 +65,7 @@ const services = [
   },
   {
     title: "Deep Cleaning Services",
-    icon: "✨",
+    icon: FiZap,
     color: "from-cyan-500/10 to-cyan-600/5",
     border: "hover:border-cyan-200",
     desc: "Thorough deep cleaning for residential and commercial properties — removing grime, pathogens, and restoring freshness.",
@@ -72,7 +73,7 @@ const services = [
   },
   {
     title: "Swimming Pool Maintenance",
-    icon: "🏊",
+    icon: FiDroplet,
     color: "from-sky-500/10 to-sky-600/5",
     border: "hover:border-sky-200",
     desc: "Complete pool care including cleaning, chemical balancing, equipment maintenance, and safety compliance for crystal-clear water.",
@@ -80,7 +81,7 @@ const services = [
   },
   {
     title: "STP & WTP Management",
-    icon: "💧",
+    icon: FiDroplet,
     color: "from-teal-500/10 to-teal-600/5",
     border: "hover:border-teal-200",
     desc: "Sewage Treatment Plant and Water Treatment Plant operations and maintenance, ensuring compliance with environmental norms.",
@@ -125,7 +126,7 @@ export default function ServicesPage() {
                 <div className="relative z-10">
                   <div className="flex items-start gap-4 mb-5">
                     <div className="w-14 h-14 rounded-2xl bg-navy/5 group-hover:bg-navy/10 flex items-center justify-center text-2xl shrink-0 transition-colors duration-300">
-                      {service.icon}
+                      <service.icon className="w-6 h-6 text-navy/60 group-hover:text-navy" />
                     </div>
                     <div>
                       <h3 className="text-lg font-bold text-navy group-hover:text-navy transition-colors">{service.title}</h3>
