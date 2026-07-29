@@ -3,58 +3,40 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
+import { stats } from "@/lib/data";
 
-function Counter({ end, suffix = "", label }: { end: number; suffix?: string; label: string }) {
+function Counter({ value, label }: { value: string; label: string }) {
   const [count, setCount] = useState(0);
   const [ref, inView] = useInView({ triggerOnce: true });
+  const num = parseInt(value.replace(/[^0-9]/g, ""));
+  const suffix = value.replace(/[0-9]/g, "");
 
   useEffect(() => {
-    if (!inView) return;
-    let start = 0;
-    const duration = 2000;
-    const step = Math.ceil(end / (duration / 16));
+    if (!inView || !num) return;
+    let current = 0;
+    const step = Math.ceil(num / (2000 / 16));
     const timer = setInterval(() => {
-      start += step;
-      if (start >= end) {
-        setCount(end);
-        clearInterval(timer);
-      } else {
-        setCount(start);
-      }
+      current += step;
+      if (current >= num) { setCount(num); clearInterval(timer); }
+      else { setCount(current); }
     }, 16);
     return () => clearInterval(timer);
-  }, [inView, end]);
+  }, [inView, num]);
 
   return (
     <div ref={ref} className="text-center p-8">
-      <span className="text-4xl md:text-5xl font-bold text-gold">
-        {count.toLocaleString()}{suffix}
-      </span>
+      <span className="text-4xl md:text-5xl font-bold text-gold">{num ? count.toLocaleString() + suffix : value}</span>
       <p className="text-white/70 text-sm mt-2 uppercase tracking-wider">{label}</p>
     </div>
   );
 }
 
-const stats = [
-  { end: 15000, suffix: "+", label: "Work Force" },
-  { end: 200, suffix: "+", label: "Clients" },
-  { end: 20, suffix: "M+", label: "Sq.ft Managed" },
-  { end: 25, suffix: "+", label: "Years Experience" },
-];
-
 export default function StatsCounter() {
   return (
     <section className="py-20 bg-navy-light">
       <div className="max-w-7xl mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4"
-        >
-          {stats.map((stat) => (
-            <Counter key={stat.label} {...stat} />
-          ))}
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {stats.map((s) => <Counter key={s.label} value={s.value} label={s.label} />)}
         </motion.div>
       </div>
     </section>

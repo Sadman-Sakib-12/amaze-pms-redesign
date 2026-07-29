@@ -4,17 +4,7 @@ import { motion } from "framer-motion";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GlassCard from "@/components/ui/GlassCard";
-
-const services = [
-  { title: "Security Services", icon: "🛡️" },
-  { title: "House Keeping Services", icon: "🧹" },
-  { title: "Technical Services", icon: "⚙️" },
-  { title: "Landscaping Services", icon: "🌿" },
-  { title: "Pest Control Services", icon: "🐜" },
-  { title: "Help Desk Management", icon: "🎧" },
-  { title: "Parking Management", icon: "🅿️" },
-  { title: "Deep Cleaning Services", icon: "✨" },
-];
+import { services } from "@/lib/data";
 
 export default function ServicesSection() {
   return (
@@ -32,9 +22,7 @@ export default function ServicesSection() {
             >
               <GlassCard className="p-6 text-center group cursor-pointer">
                 <span className="text-4xl block mb-4">{service.icon}</span>
-                <h3 className="text-lg font-semibold text-navy group-hover:text-gold transition-colors">
-                  {service.title}
-                </h3>
+                <h3 className="text-lg font-semibold text-navy group-hover:text-gold transition-colors">{service.title}</h3>
               </GlassCard>
             </motion.div>
           ))}
