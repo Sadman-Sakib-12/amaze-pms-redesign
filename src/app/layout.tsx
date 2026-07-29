@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
+import ScrollToTop from "@/components/layout/ScrollToTop";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScrollProvider>
           <Navbar />
           <main className="flex-1 pt-16 lg:pt-20">{children}</main>
+          <ScrollToTop />
           <Footer />
         </SmoothScrollProvider>
       </body>
