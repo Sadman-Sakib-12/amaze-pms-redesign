@@ -2,12 +2,22 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0a1628;
-  --navy: #0a1628;
-  --navy-light: #132044;
-  --gold: #d4a853;
-  --gold-light: #e8c46a;
-  --gold-dark: #b8923e;
+  --foreground: #060a17;
+  --navy: #060a17;
+  --navy-light: #0d1225;
+  --navy-mid: #141b33;
+  --gold: #c9a04a;
+  --gold-light: #dbb45c;
+  --gold-dark: #b08235;
+  --gold-glow: rgba(201, 160, 74, 0.25);
+  --gold-subtle: rgba(201, 160, 74, 0.08);
+  --accent: #f59e0b;
+  --surface: #f7f5f0;
+  --surface-alt: #f0ede6;
+  --border: rgba(255, 255, 255, 0.06);
+  --navy-card: #0c1124;
+  --navy-card-hover: #11162b;
+  --charcoal: #1a1f2e;
 }
 
 @theme inline {
@@ -15,9 +25,18 @@
   --color-foreground: var(--foreground);
   --color-navy: var(--navy);
   --color-navy-light: var(--navy-light);
+  --color-navy-mid: var(--navy-mid);
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
   --color-gold-dark: var(--gold-dark);
+  --color-gold-glow: var(--gold-glow);
+  --color-gold-subtle: var(--gold-subtle);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-navy-card: var(--navy-card);
+  --color-navy-card-hover: var(--navy-card-hover);
+  --color-charcoal: var(--charcoal);
   --font-sans: var(--font-plus-jakarta);
   --font-body: var(--font-inter);
 }
@@ -36,9 +55,120 @@ body {
   color: var(--foreground);
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
   background: var(--gold);
   color: var(--navy);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--gold), transparent, var(--gold));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.glow {
+  box-shadow: 0 0 30px var(--gold-glow);
+}
+
+.section-divider {
+  position: relative;
+}
+
+.section-divider::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.3;
+}
+
+.premium-glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
+}
+
+.premium-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.01) 0% 25%, transparent 0% 50%) 0 0 / 2px 2px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.premium-glass-dark {
+  background: rgba(6, 10, 23, 0.6);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
+}
+
+.gold-dot-pattern {
+  background-image: radial-gradient(rgba(201, 160, 74, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.noise-overlay {
+  position: relative;
+}
+
+.noise-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.premium-shadow {
+  box-shadow:
+    0 4px 24px rgba(6, 10, 23, 0.08),
+    0 1px 2px rgba(6, 10, 23, 0.04);
+}
+
+.premium-shadow-lg {
+  box-shadow:
+    0 8px 40px rgba(6, 10, 23, 0.1),
+    0 2px 8px rgba(6, 10, 23, 0.06);
+}
+
+.premium-shadow-gold {
+  box-shadow:
+    0 8px 32px rgba(201, 160, 74, 0.15),
+    0 2px 8px rgba(201, 160, 74, 0.08);
 }

@@ -10,27 +10,40 @@ export default function Testimonials() {
   const [current, setCurrent] = useState(0);
 
   return (
-    <AnimatedSection className="py-24 bg-gray-50">
-      <div className="max-w-4xl mx-auto px-4 text-center">
+    <AnimatedSection className="py-28 bg-surface relative overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(212,168,83,0.05),transparent_50%)]" />
+      <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
         <SectionHeading subtitle="Testimonials" title="What Our Clients Say" />
         <AnimatePresence mode="wait">
           <motion.div
             key={current}
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -40 }}
-            transition={{ duration: 0.4 }}
-            className="bg-white p-10 rounded-2xl shadow-lg"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.4, ease: "easeInOut" }}
+            className="relative bg-white p-12 md:p-16 rounded-3xl shadow-xl border border-gray-100"
           >
-            <span className="text-5xl text-gold block mb-4">"</span>
-            <p className="text-lg text-gray-600 leading-relaxed mb-6">{testimonials[current].text}</p>
-            <p className="font-semibold text-navy">{testimonials[current].name}</p>
-            <p className="text-sm text-gray-400">{testimonials[current].role}</p>
+            <div className="absolute -top-4 left-12 text-7xl text-gold/20 font-serif leading-none">"</div>
+            <p className="text-lg md:text-xl text-gray-600 leading-relaxed italic relative z-10 mb-8">
+              {testimonials[current].text}
+            </p>
+            <div className="relative z-10">
+              <div className="w-12 h-12 mx-auto rounded-full bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center text-white font-bold text-sm mb-3">
+                {testimonials[current].name.split(" ").map(n => n[0]).join("")}
+              </div>
+              <p className="font-bold text-navy">{testimonials[current].name}</p>
+              <p className="text-sm text-gray-400">{testimonials[current].role}</p>
+            </div>
           </motion.div>
         </AnimatePresence>
-        <div className="flex justify-center gap-2 mt-6">
+        <div className="flex justify-center gap-2 mt-8">
           {testimonials.map((_, i) => (
-            <button key={i} onClick={() => setCurrent(i)} className={`w-2.5 h-2.5 rounded-full transition-colors ${i === current ? "bg-gold" : "bg-gray-300"}`} aria-label={`Testimonial ${i + 1}`} />
+            <button
+              key={i}
+              onClick={() => setCurrent(i)}
+              className={`h-2 rounded-full transition-all duration-500 ${i === current ? "w-8 bg-gold" : "w-2 bg-gray-300 hover:bg-gray-400"}`}
+              aria-label={`Testimonial ${i + 1}`}
+            />
           ))}
         </div>
       </div>

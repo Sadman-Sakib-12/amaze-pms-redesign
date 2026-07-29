@@ -24,18 +24,25 @@ function Counter({ value, label }: { value: string; label: string }) {
   }, [inView, num]);
 
   return (
-    <div ref={ref} className="text-center p-8">
-      <span className="text-4xl md:text-5xl font-bold text-gold">{num ? count.toLocaleString() + suffix : value}</span>
-      <p className="text-white/70 text-sm mt-2 uppercase tracking-wider">{label}</p>
+    <div ref={ref} className="text-center p-8 relative group">
+      <div className="absolute inset-0 rounded-2xl bg-white/[0.02] group-hover:bg-white/[0.04] transition-colors duration-500" />
+      <span className="relative text-5xl md:text-6xl font-bold gradient-text">{num ? count.toLocaleString() + suffix : value}</span>
+      <p className="relative text-white/50 text-sm mt-3 uppercase tracking-widest text-xs">{label}</p>
     </div>
   );
 }
 
 export default function StatsCounter() {
   return (
-    <section className="py-20 bg-navy-light">
+    <section className="py-24 bg-navy-light relative overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
       <div className="max-w-7xl mx-auto px-4">
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-0 divide-x divide-white/[0.06]"
+        >
           {stats.map((s) => <Counter key={s.label} value={s.value} label={s.label} />)}
         </motion.div>
       </div>

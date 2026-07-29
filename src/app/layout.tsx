@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import ScrollToTop from "@/components/layout/ScrollToTop";
 import CookieConsent from "@/components/ui/CookieConsent";
+import CursorFollower from "@/components/ui/CursorFollower";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${plusJakarta.variable} ${inter.variable}`}>
       <body className="min-h-full flex flex-col">
         <SmoothScrollProvider>
+          <CursorFollower />
           <Navbar />
           <main className="flex-1 pt-16 lg:pt-20">{children}</main>
           <CookieConsent />

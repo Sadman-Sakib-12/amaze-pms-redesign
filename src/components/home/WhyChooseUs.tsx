@@ -21,14 +21,16 @@ const reasons = [
 
 export default function WhyChooseUs() {
   return (
-    <AnimatedSection className="py-24 bg-navy relative overflow-hidden">
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gold/30 rounded-full blur-3xl" />
+    <AnimatedSection className="py-28 bg-navy relative overflow-hidden">
+      <div className="absolute inset-0">
+        <div className="absolute top-0 right-0 w-[40rem] h-[40rem] bg-gold/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-[30rem] h-[30rem] bg-gold/5 rounded-full blur-3xl" />
       </div>
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          subtitle="Our Service Benefits"
-          title="Why Choose Us"
+          subtitle="Why Choose Us"
+          title="Built Different. Built Better."
           description="We deliver excellence through comprehensive property management solutions."
           light
         />
@@ -38,12 +40,14 @@ export default function WhyChooseUs() {
               key={i}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05, duration: 0.4 }}
-              className="flex items-start gap-3 p-4 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10"
+              viewport={{ once: true, margin: "-30px" }}
+              transition={{ delay: i * 0.04, duration: 0.4 }}
+              className="group flex items-start gap-4 p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.06] hover:border-gold/20 transition-all duration-300"
             >
-              <span className="text-gold text-xl shrink-0 mt-0.5">✦</span>
-              <p className="text-white/80 text-sm leading-relaxed">{reason}</p>
+              <span className="w-6 h-6 rounded-full bg-gold/10 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-gold/20 transition-colors">
+                <span className="text-gold text-xs">✦</span>
+              </span>
+              <p className="text-white/70 group-hover:text-white/90 text-sm leading-relaxed transition-colors">{reason}</p>
             </motion.div>
           ))}
         </div>
